@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TroubleTrace AI | PRO 이미지 판독 시연</title>
+<style>
+:root{color-scheme:light;--ink:#142b3a;--muted:#4d6671;--line:#cbdcdf;--bg:#edf4f5;--panel:#fff;--deep:#143b40;--accent:#006a5a;--violet:#5333aa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.56 system-ui,"Malgun Gothic",sans-serif}h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{line-height:1.22;letter-spacing:-.035em}a{color:#00564a;text-underline-offset:3px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.57}:focus-visible{outline:3px solid #9b60e5;outline-offset:3px}input[type=file]{width:100%;font-size:.9rem;min-height:42px}input::file-selector-button,button,.btn{min-height:43px;padding:8px 12px;border:1px solid #aac7c8;border-radius:9px;background:#fff;color:var(--ink);font-weight:750}button:hover:not(:disabled){background:#edf8f4}.action{background:var(--accent);color:#fff;border-color:var(--accent)}.action:hover:not(:disabled){background:#00574a}.shell{width:min(1110px,calc(100% - 40px));margin:0 auto}.mast{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:12px;font-weight:780}.mast .tag{font-size:.75rem;letter-spacing:.06em}.hero{padding:28px 32px 31px;border-radius:21px;color:#eafdf7;background:linear-gradient(125deg,#11343d,#15574d);box-shadow:0 15px 25px #13425017}.hero p{max-width:65ch;color:#d4eae4}.hero h1{font-size:clamp(2rem,5vw,3.35rem);margin:7px 0 10px}.eyebrow{font-size:.76rem;letter-spacing:.11em;font-weight:860;color:#aef4c9}.grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px;align-items:start;margin:20px 0}.panel{min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 7px 18px #143b4009}.panel h2{font-size:1.37rem;margin-bottom:5px}.small{font-size:.87rem;color:var(--muted)}.input-stack,.result-stack{display:grid;gap:13px}.preview{display:grid;place-items:center;min-height:210px;margin:0;padding:15px;border:1px dashed #b2cbd0;border-radius:11px;background:#f6faf9;color:var(--muted);text-align:center}.preview img{display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:8px}.samples{display:flex;flex-wrap:wrap;gap:6px}.samples button{font-size:.8rem;padding:6px 9px;min-height:39px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}label{font-weight:750;font-size:.9rem}.label-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.state{display:inline-block;padding:3px 9px;background:#e4f0ed;color:#22514b;border-radius:999px;font-size:.77rem;font-weight:850}.state.warn{color:#64370c;background:#ffe4b6}.state.success{color:#005546;background:#d6f4e6}.state.control{color:#3c2181;background:#efe7fe}.message{padding:11px 12px;border:1px solid #d7e5e6;border-radius:9px;background:#f2f8f8;font-size:.9rem}.alert{background:#fef6e7;border-color:#e9cf9e}.result-title{font-weight:820;margin-top:3px}.trace{padding:12px 13px;background:#eff5f5;border-radius:9px}.trace strong{display:block;font-size:.85rem;margin-bottom:4px}.trace pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:145px;overflow:auto;margin:0;font:13px/1.52 ui-monospace,Consolas,monospace}.result-stack ol{padding-left:1.3rem}.result-stack li+li{margin-top:5px}.solution{padding-top:11px;border-top:1px solid var(--line)}.solution h3{font-size:1.06rem;margin-bottom:5px}.steps{margin-top:8px}.plan{border-left:3px solid #446cb2;padding-left:10px;color:#263f67}.footer{padding:2px 0 23px;color:var(--muted);font-size:.82rem}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:760px){.shell{width:calc(100% - 24px)}.grid{grid-template-columns:1fr;gap:10px}.panel{padding:16px}.hero{padding:23px 20px}.mast{min-height:58px}.preview img{max-height:300px}button,input::file-selector-button{min-height:45px}}@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
+@media(max-width:480px){.samples button{min-height:44px;font-size:.88rem}.actions button{min-height:46px}.preview{padding:10px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js" defer></script>
+</head>
+<body><header class="shell mast"><span>TroubleTrace AI</span><span class="state tag">3팀 E.T · 역할 B</span></header>
+<main class="shell">
+  <div class="hero"><span class="eyebrow">HAGOBOGO PRO / SCREEN TROUBLESHOOTING</span><h1>오류 사진에서<br>다음 점검을 찾습니다</h1><p>재현 화면의 픽셀에서 오류 문구를 직접 읽고, 원인 후보와 해결 절차를 보여주는 기술지원 시연판입니다. 검사 결과와 건강 상태는 해석하지 않습니다.</p></div>
+  <div class="grid">
+    <section class="panel input-stack" aria-labelledby="in-title">
+      <div><h2 id="in-title">01 · 화면 선택</h2><p class="small">오류 팝업이 잘 보이는 PNG·JPG·WEBP를 선택하세요(최대 6 MiB). 이름, 검사 결과, QR·계정 정보는 먼저 잘라내세요.</p></div>
+      <label for="image">오류 화면 파일<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <div><span class="small">합성 시연 화면 선택 · 실제 PRO 화면 아님</span><div id="samples" class="samples" aria-label="합성 시연 화면"></div></div>
+      <figure class="preview"><p id="empty-image">오류 사진 또는 합성 예시를 선택하세요.</p><img id="preview-image" alt="선택한 오류 화면" hidden></figure>
+      <div class="actions"><button class="action" id="analyze" type="button" disabled>이미지 판독</button><button id="download" type="button" disabled>이 합성 화면 저장</button><button id="reset" type="button">초기화</button></div>
+      <p id="status" class="message" role="status">이미지를 선택하면 판독할 수 있습니다. 첫 실행에는 인터넷이 필요하며, 사진·결과는 저장하지 않습니다.</p>
+    </section>
+    <section class="panel result-stack" aria-labelledby="out-title">
+      <div><h2 id="out-title">02 · 분석과 해결</h2><p class="small">화면에서 읽은 사실과, 원인 후보를 나눠 표시합니다.</p></div>
+      <p id="empty-result" class="message">이미지를 판독하면 증거 문구와 점검 안내가 여기에 표시됩니다.</p>
+      <div id="answer" class="result-stack" hidden>
+        <div aria-live="polite"><span id="badge" class="state"></span><h3 class="result-title" id="result-title"></h3></div>
+        <div class="trace"><strong>화면에서 직접 읽은 오류 문구</strong><pre id="transcript"></pre></div>
+        <p id="confidence" class="small"></p>
+        <div class="solution"><h3>원인 후보</h3><p id="cause"></p></div>
+        <div class="solution"><h3>점검과 해결</h3><ol id="steps" class="steps"></ol></div>
+        <p class="plan" id="check"></p>
+        <div class="actions"><a id="source" href="https://intin.kr/faq" rel="noopener noreferrer" target="_blank">인트인 공식 문의</a><a href="https://intin.kr/faq" rel="noopener noreferrer" target="_blank" id="fallback">해결 안 되면 공식 지원 문의</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="shell footer">비공식 해커톤 시제품. 합성 화면의 문구는 제조사 공식 오류 코드가 아닙니다. <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=intin.kr.hagobogo.pro">PRO 앱 공식 정보</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const support='https://intin.kr/faq';
+const android='https://support.google.com/android/answer/9431959?hl=ko';
+const sampleSpec=[
+  {name:'샘플 01',lines:['CAMERA PERMISSION','DENIED'],color:'#a64535',screen:'CAMERA SETUP',footer:'TRY AGAIN'},
+  {name:'샘플 02',lines:['PREVIEW TOO DARK','INSUFFICIENT LIGHT'],color:'#b66722',screen:'CAPTURE PREVIEW',footer:'BACK TO PREVIEW'},
+  {name:'샘플 03',lines:['IMAGE OUT OF FOCUS','BLUR DETECTED'],color:'#8a4c96',screen:'CAPTURE PREVIEW',footer:'BACK TO PREVIEW'},
+  {name:'샘플 04',lines:['ANALYSIS FAILED','ERROR DETAILS UNAVAILABLE'],color:'#a64535',screen:'ANALYSIS STATUS',footer:'VIEW HELP'},
+  {name:'샘플 05',lines:['CAMERA PREVIEW READY','NO ERROR MESSAGE'],color:'#238575',screen:'CAMERA SETUP',footer:'CLOSE'},
+  {name:'샘플 06',lines:[],color:'#677584',screen:'CAPTURE PREVIEW',footer:'TRY AGAIN'},
+  {name:'샘플 07',lines:['카메라 권한이 거부되었습니다'],color:'#a64535',screen:'CAMERA SETUP',footer:'TRY AGAIN'}
+];
+const internalFinalHandler=(()=>{
+const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
+const MAX_JSON_BYTES = Math.ceil(MAX_IMAGE_BYTES / 3) * 4 + 4096;
+const MAX_PIXELS = 16_000_000;
+const MAX_SIDE = 6000;
+const support = 'https://intin.kr/faq';
+const android = 'https://support.google.com/android/answer/9431959?hl=ko';
+const rules = [
+  { id:'permission', title:'카메라 권한 거부 표시', rx:/c?amera.{0,14}permi[s5]{1,2}ion.{0,18}(denied|notgranted|required|disabled)|카메라.{0,12}권한.{0,12}(거부|허용되지않)|촬영권한.{0,12}(거부|허용되지않)/iu, cause:'화면에 권한 거부가 표시됐습니다. 앱의 카메라 권한이나 시스템 카메라 설정을 확인하세요. 사진만으로 실제 설정 상태를 확정할 수 없습니다.', steps:['기기에서 하고보고 PRO의 카메라 권한 상태를 확인합니다. Android는 설정 → 앱 → 해당 앱 → 권한에서 확인할 수 있습니다.','앱과 기기가 맞는지 확인한 뒤 해당 기능을 사용하려는 경우 카메라 접근을 허용합니다.','촬영 화면을 다시 열어 권한 팝업이 사라지는지 확인합니다.'], verify:'새로 캡처한 화면에서 미리보기가 표시되고 같은 팝업이 반복되지 않는지 확인합니다.', links:[{url:android,label:'Android 공식 권한 안내'}]},
+  { id:'dark', title:'밝기 부족 경고', rx:/preview.{0,10}toodark|insufficientlight|lowlight|미리보기.{0,12}어둡|조명.{0,12}부족|밝기.{0,12}부족/iu, cause:'밝기 경고가 표시됐습니다. 카메라 앞이 가려져 있는지, 제품 안내에 따른 환경인지 확인할 수 있지만 사진만으로 원인은 알 수 없습니다.', steps:['카메라 앞이 가려져 있지 않은지 확인합니다.','제품 설명서의 안내 범위에서 미리보기 상태를 확인합니다.','경고가 계속 표시되면 정확한 문구와 기기 정보를 공식 지원에 전달합니다.'], verify:'미리보기를 다시 열어 같은 경고가 보이는지 확인합니다.'},
+  { id:'blur', title:'초점 또는 선명도 경고', rx:/outoffocus|blurdetected|image.{0,12}blurr|초점.{0,12}(맞지|흐림|실패)|흐릿한.{0,10}이미지|선명도.{0,12}부족/iu, cause:'초점 또는 선명도 경고가 표시됐습니다. 흔들림이나 장착 상태는 점검 후보이며 제품 결함을 확인한 것이 아닙니다.', steps:['미리보기의 흔들림 여부를 확인합니다.','제품 설명서에 따라 스마트폰과 장치의 장착 상태를 확인합니다.','경고가 계속 표시되면 공식 지원에 문의합니다.'], verify:'같은 화면에 다시 들어가 선명도 경고가 사라졌는지 확인합니다.'},
+  { id:'failed', title:'분석 실패 표시 · 원인 미확인', rx:/analysisfailed|analy[sz]is.{0,12}error|분석.{0,8}(실패|오류|중단)/iu, cause:'분석 실패 문구만 확인했습니다. 네트워크·앱·기기 중 어느 쪽에 원인이 있는지는 이 화면만으로 판단할 수 없습니다.', steps:['기기 OS·앱 버전·발생 단계와 함께 오류 팝업을 기록합니다.','사진에서 개인정보와 검사 결과를 가립니다.','반복되면 공식 지원에 문의합니다.'], verify:'공식 안내에 따라 동일 단계의 상태를 다시 확인합니다. 실패를 검사 결과로 해석하지 않습니다.'},
+  { id:'ready', title:'미리보기 준비 문구 확인', rx:/camerapreviewready|미리보기.{0,10}준비완료|카메라.{0,10}준비완료/iu, cause:'미리보기 준비 문구가 보입니다. 이전 문제가 영구히 고쳐졌거나 실제 검사 상태가 정상이라는 의미는 아닙니다.', steps:['직전 오류와 동일한 진입 순서인지 비교합니다.','이전 팝업이 다시 나타나는지 확인합니다.'], verify:'같은 순서에서 이전 오류 팝업 대신 미리보기 준비 문구가 보여야 합니다.'}
+];
+const hold = {id:'hold',title:'판독 보류',cause:'기술적 증상 하나를 선택할 만큼 화면 증거가 충분하지 않습니다.',steps:['오류 팝업과 문구가 선명하게 보이도록 다시 캡처합니다.','이름·계정·검사 결과를 가리고 기술 오류 팝업 하나만 남깁니다.','반복되면 기기 정보와 재현 순서를 공식 지원에 전달합니다.'],verify:'새로운 화면으로 다시 판독합니다.'};
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣]/gu,'');
+function classifyObservation({text='',confidence=null,readability='clear',engine='unknown'}={}) {
+  const lines=String(text).slice(0,6000).split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,50);
+  const sufficientlyReadable = readability === 'clear' && (engine!=='local' || (Number.isFinite(confidence) && confidence>=43));
+  const hits = [];
+  if(sufficientlyReadable) for(const rule of rules){
+    let excerpt=null;
+    for(let len=1;len<=3 && !excerpt;len++)for(let i=0;i+len<=lines.length;i++){
+      const seg = lines.slice(i,i+len);
+      if(rule.rx.test(normalize(seg.join(' ')))){excerpt=seg.join(' ').slice(0,180);break;}
+    }
+    if(excerpt)hits.push({rule,excerpt});
+  }
+  const rule=hits.length===1?hits[0].rule:hold;
+  const reason=hits.length>1?'multiple_signals':!sufficientlyReadable?'unreadable':!hits.length?'no_supported_signal':null;
+  const sources=[...(rule.links||[]),{url:support,label:'인트인 공식 고객지원'}];
+  return {label:rule.id,status:rule.id==='hold'?'abstained':rule.id==='ready'?'ready_text_seen':'symptom_detected',title:rule.title,evidence:hits.map(h=>({signal:h.rule.id,text:h.excerpt})),cause_candidate:reason==='multiple_signals'?'여러 증상 문구가 함께 읽혔습니다. 팝업 하나만 남겨 다시 판독하세요.':rule.cause,steps:rule.steps,verify:rule.verify,sources,abstain_reason:reason,engine,ocr_text_score:engine==='local'&&Number.isFinite(confidence)?Math.round(confidence):null,product_marker_seen:/hagobogopro|하고보고프로/iu.test(normalize(lines.join(' '))),scope:'technical_screen_only'};
+}
+function reply(status,obj,headers={}){return new Response(JSON.stringify(obj),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff',...headers}});}
+const bad=(status,code,message,headers)=>reply(status,{error:{code,message}},headers);
+const bytesEq=(a,offset,b)=>b.every((x,i)=>a[offset+i]===x);
+const u16=(a,i)=>a[i]*256+a[i+1];
+function sniffImage(a) {
+  if(a.length>=33&&bytesEq(a,0,[137,80,78,71,13,10,26,10])&&bytesEq(a,8,[0,0,0,13,73,72,68,82])){
+    const d=new DataView(a.buffer,a.byteOffset,a.byteLength);
+    return {mime:'image/png',w:d.getUint32(16),h:d.getUint32(20)};
+  }
+  if(a.length>=30&&bytesEq(a,0,[82,73,70,70])&&bytesEq(a,8,[87,69,66,80])){
+    if(bytesEq(a,12,[86,80,56,88]))return {mime:'image/webp',w:1+a[24]+256*a[25]+65536*a[26],h:1+a[27]+256*a[28]+65536*a[29]};
+    if(bytesEq(a,12,[86,80,56,32])&&bytesEq(a,23,[157,1,42]))return {mime:'image/webp',w:(a[26]+256*a[27])&16383,h:(a[28]+256*a[29])&16383};
+    if(bytesEq(a,12,[86,80,56,76])&&a[20]===47)return {mime:'image/webp',w:1+a[21]+256*(a[22]&63),h:1+(a[22]>>6)+4*a[23]+1024*(a[24]&15)};
+  }
+  if(a.length>=20&&bytesEq(a,0,[255,216,255])){
+    let i=2;
+    while(i+5<a.length&&a[i]===255){
+      while(a[i]===255)i++;
+      const mark=a[i++]; if([0xd9,0xda].includes(mark))break;
+      if(mark===1||mark>=0xd0&&mark<=0xd7)continue;
+      const len=u16(a,i);if(len<2||i+len>a.length)break;
+      if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(mark)&&len>=8)return {mime:'image/jpeg',w:u16(a,i+5),h:u16(a,i+3)};
+      i+=len;
+    }
+  }
+  return null;
+}
+function createAnalysisHandler({local,claude=null}) {
+  if(typeof local!=='function')throw Error('local recognizer required');
+  return async request=>{
+    const route=new URL(request.url).pathname;
+    if(route==='/health'&&request.method==='GET')return reply(200,{status:'ok',engines:{local:'configured',claude:claude?'configured':'unconfigured'},checks_provider_connectivity:false});
+    if(route!=='/api/analyze')return bad(404,'not_found','지원하지 않는 경로입니다.');
+    if(request.method!=='POST')return bad(405,'method_not_allowed','POST만 지원합니다.',{allow:'POST'});
+    if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return bad(415,'unsupported_content_type','application/json을 사용하세요.');
+    if(Number(request.headers.get('content-length'))>MAX_JSON_BYTES)return bad(413,'request_too_large','요청이 너무 큽니다.');
+    let payload;try{const raw=await request.text();if(raw.length>MAX_JSON_BYTES)return bad(413,'request_too_large','요청이 너무 큽니다.');payload=JSON.parse(raw);}catch{return bad(400,'invalid_json','유효한 JSON을 보내세요.');}
+    if(!payload||typeof payload!=='object'||Array.isArray(payload))return bad(400,'invalid_schema','JSON 객체를 보내세요.');
+    const engine=payload.engine??'local';
+    if(!['local','claude'].includes(engine))return bad(400,'invalid_engine','engine은 local 또는 claude입니다.');
+    if(engine==='claude'&&payload.consent_external!==true)return bad(403,'external_consent_required','Claude 전송에 대한 명시적 동의가 필요합니다.');
+    if(engine==='claude'&&!claude)return bad(503,'provider_unconfigured','Claude 서버 환경변수가 설정되지 않았습니다.');
+    const {image_base64:base64,mime_type:mime}=payload;
+    if(!['image/png','image/jpeg','image/webp'].includes(mime))return bad(415,'unsupported_media_type','PNG, JPEG, WEBP만 지원합니다.');
+    if(typeof base64!=='string'||!base64.length)return bad(400,'missing_image','image_base64 값이 필요합니다.');
+    if(base64.length>Math.ceil(MAX_IMAGE_BYTES/3)*4)return bad(413,'image_too_large','이미지 파일은 6 MiB 이하여야 합니다.');
+    if(base64.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))return bad(400,'invalid_base64','공백과 data URL 접두어 없는 Base64를 보내세요.');
+    let image;try{image=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));}catch{return bad(400,'invalid_base64','유효한 Base64를 보내세요.');}
+    if(image.length>MAX_IMAGE_BYTES)return bad(413,'image_too_large','이미지 파일은 6 MiB 이하여야 합니다.');
+    const header=sniffImage(image);
+    if(!header||mime!==header.mime)return bad(415,'invalid_image_header','이미지 실제 형식과 mime_type이 일치하지 않습니다.');
+    if(header.w<1||header.h<1||header.w>MAX_SIDE||header.h>MAX_SIDE||header.w*header.h>MAX_PIXELS)return bad(413,'image_dimensions_exceeded','가로·세로 6000px 이하, 총 1600만 픽셀 이하 이미지를 사용하세요.');
+    try{
+      const observed=await (engine==='local'?local:claude)({image,base64,mime});
+      if(!observed||typeof observed.text!=='string'||!['clear','uncertain'].includes(observed.readability))throw Error('invalid observation');
+      return reply(200,{...classifyObservation({...observed,engine}),image_size_px:{width:header.w,height:header.h}});
+    }catch{return bad(502,'analysis_failed','이미지 분석 엔진이 실패했습니다. 가짜 결과를 반환하지 않습니다.');}
+  };
+}
+
+return createAnalysisHandler({local:async({image,mime})=>{const w=await engine();const {data}=await w.recognize(new Blob([image],{type:mime}));return {text:data.text,confidence:data.confidence,readability:'clear'};}});
+})();
+let chosen=null,workerPromise=null,busy=false,pickSequence=0;
+const flag=(msg,warn=false)=>{$('status').textContent=msg;$('status').classList.toggle('alert',warn);};
+function controls(){ $('analyze').disabled=busy||!chosen;$('download').disabled=busy||!chosen||chosen.sample==null;$('image').disabled=busy;$('reset').disabled=busy;for(const b of $('samples').querySelectorAll('button'))b.disabled=busy; }
+function clearResult(){$('answer').hidden=true;$('empty-result').hidden=false;$('transcript').textContent='';}
+function selectImage(source,sample=null){ if(chosen?.url)URL.revokeObjectURL(chosen.url);chosen={source,sample,url:typeof source==='string'?null:URL.createObjectURL(source)};$('preview-image').src=chosen.url||source;$('preview-image').hidden=false;$('empty-image').hidden=true;clearResult();controls();flag(sample===null?'사진을 불러왔습니다. ‘이미지 판독’을 누르세요.':'합성 화면을 불러왔습니다. ‘이미지 판독’을 누르세요.'); }
+function round(g,x,y,w,h,r,color){g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();}
+function makeSample(i){
+  const row=sampleSpec[i],c=document.createElement('canvas');c.width=940;c.height=1160;
+  const g=c.getContext('2d');g.fillStyle='#e9eff1';g.fillRect(0,0,c.width,c.height);round(g,60,38,820,1084,49,'#172e39');round(g,82,60,776,1040,36,'#f6f9f8');
+  const label=(v,x,y,size,color='#172e39',bold=true)=>{g.textAlign='center';g.fillStyle=color;g.font=`${bold?'700':'500'} ${size}px Arial, "Malgun Gothic", sans-serif`;g.fillText(v,x,y);};
+  label('HAGOBOGO PRO',470,154,48);label('SIMULATION ONLY',470,215,28,'#486273');round(g,142,260,656,105,16,'#dce8ed');label(row.screen,470,325,41);
+  round(g,110,407,720,380,24,'#ffffff');round(g,110,407,720,12,6,row.color);g.beginPath();g.arc(470,491,30,0,2*Math.PI);g.fillStyle=row.color;g.fill();label(i===4?'✓':'!',470,506,40,'#fff');
+  if(row.lines.length){row.lines.forEach((l,j)=>label(l,470,588+j*69,i===6?46:l.length>24?40:47));}else{g.save();g.filter='blur(21px)';label('XXA XE XG',470,593,53);label('KHXK XLW',470,667,44);g.restore();}
+  round(g,198,843,544,84,13,row.color);label(row.footer,470,897,34,'#fff');label('DEMO SCREEN  /  NOT AN OFFICIAL UI',470,1004,24,'#486273');
+  return c.toDataURL('image/png');
+}
+for(let i=0;i<sampleSpec.length;i++){const b=document.createElement('button');b.type='button';b.textContent=sampleSpec[i].name;b.addEventListener('click',()=>{pickSequence++;$('image').value='';selectImage(makeSample(i),i);});$('samples').append(b);}
+$('image').addEventListener('change',async()=>{
+ const f=$('image').files[0];if(!f)return;
+ const seq=++pickSequence;discardSelection();
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type)||!f.size||f.size>6*1024*1024){$('image').value='';flag('PNG·JPG·WEBP 사진을 6 MiB 이하로 선택하세요.',true);return;}
+ flag('이미지 파일을 확인하는 중입니다…');
+ try{const b=await createImageBitmap(f);b.close();if(seq===pickSequence)selectImage(f);}
+ catch{if(seq!==pickSequence)return;$('image').value='';flag('열 수 없는 이미지입니다. 파일이 손상되지 않았는지 확인하고 다시 선택하세요.',true);}
+});
+$('download').addEventListener('click',()=>{if(chosen?.sample==null)return;const a=document.createElement('a');a.href=chosen.source;a.download='pro-sample-'+String(chosen.sample+1).padStart(2,'0')+'.png';a.click();});
+function discardSelection(){if(chosen?.url)URL.revokeObjectURL(chosen.url);chosen=null;$('preview-image').hidden=true;$('preview-image').removeAttribute('src');$('empty-image').hidden=false;clearResult();controls();}
+$('reset').addEventListener('click',()=>{pickSequence++;$('image').value='';discardSelection();flag('초기화되었습니다. 다른 오류 화면을 선택하세요.');});
+function show(result){
+ const b=$('badge');b.className='state '+(result.label==='hold'?'warn':result.label==='ready'?'control':'success');b.textContent=result.label==='hold'?'판독 보류':result.label==='ready'?'오류 없음 문구':'기술지원 안내';
+ $('answer').dataset.result=result.label;$('result-title').textContent=result.title;
+ $('transcript').textContent=result.evidence.length?result.evidence.map(e=>e.text).join('\n'):'(확인할 수 있는 기술 오류 문구 없음)';
+ $('confidence').textContent='OCR 문자 판독 점수: '+(result.ocr_text_score??'없음')+'/100. 오류 원인의 확률이 아닙니다.';
+ $('cause').textContent=result.cause_candidate;
+ $('steps').replaceChildren(...result.steps.map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));$('check').textContent=result.verify;
+ const a=$('source');a.href=result.sources[0].url;a.textContent=result.sources[0].label;$('fallback').hidden=result.sources.length<2;
+ $('empty-result').hidden=true;$('answer').hidden=false;
+}
+function engine(){
+ if(!window.Tesseract)throw Error('OCR 라이브러리를 불러오지 못했습니다.');
+ if(!workerPromise)workerPromise=Tesseract.createWorker(['eng','kor'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',logger:m=>{if(!busy)return;if(m.status==='recognizing text')flag('사진 속 텍스트 읽는 중 · '+Math.round(m.progress*100)+'%');}}).catch(e=>{workerPromise=null;throw e;});
+ return workerPromise;
+}
+$('analyze').addEventListener('click',async()=>{
+ if(busy||!chosen)return;
+ busy=true;controls();clearResult();flag('OCR 모델 준비 및 이미지 읽기 중…');
+ let timer;
+ try{
+  const task=(async()=>{
+    const src=chosen.source;const data=typeof src==='string'?src:await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=fail;r.readAsDataURL(src);});
+    const mime=typeof src==='string'?'image/png':src.type;
+    const request=new Request('https://troubletrace.invalid/api/analyze',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({engine:'local',mime_type:mime,image_base64:data.split(',')[1]})});
+    const response=await internalFinalHandler(request);return {ok:response.ok,body:await response.json()};
+  })();
+  const result=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('시간이 초과됐습니다.')),55000);})]);
+  if(!result.ok){flag(result.body.error.message,true);return;}
+  show(result.body);flag('판독 완료 · 화면에서 읽은 문구를 확인하세요.');
+ }catch(e){flag('판독하지 못했습니다. 인터넷 연결과 파일을 확인하고 다시 시도하세요. 결과를 대신 만들어 표시하지 않습니다.',true);}
+ finally{clearTimeout(timer);busy=false;controls();}
+});
+controls();
+</script>
+</body></html>
